@@ -1,4 +1,6 @@
-# github.com/compusib/compugo-oss/libs/traefik v0.3.0
+# github.com/compusib/compugo-oss/libs/traefik v0.4.0
 ## explicit; go 1.27
+github.com/compusib/compugo-oss/libs/traefik/internal/paerser
+github.com/compusib/compugo-oss/libs/traefik/labels
 github.com/compusib/compugo-oss/libs/traefik/policy
 github.com/compusib/compugo-oss/libs/traefik/settings
