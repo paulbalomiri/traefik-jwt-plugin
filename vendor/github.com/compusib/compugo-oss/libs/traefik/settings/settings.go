@@ -71,6 +71,9 @@ type Field struct {
 	// are the first member's. A member is a key and never an entry's name: an entry so named is written as a
 	// value, or by its Key. Such a field is read with Entry.Member.
 	Members []string
+	// Empty says that a Text may be written empty, and is then written, and empty. Without it an empty text is
+	// refused: it is what an unset variable leaves behind.
+	Empty bool
 }
 
 // Type describes entries: a plugin's settings as a whole, or the entries of one of its settings.
@@ -305,7 +308,7 @@ func readField(f *Field, path string, v any) (any, error) {
 	default:
 		var text string
 		text, err = readText(path, v)
-		if err == nil && text == "" {
+		if err == nil && text == "" && !f.Empty {
 			err = Errorf(path, "an empty value")
 		}
 		value = text

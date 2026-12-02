@@ -142,9 +142,10 @@ spec:
         traefik.http.middlewares.docs-policy.plugin.jwt.Missing: login
 ```
 
-- The keys are read by Traefik's own code for a container's labels (`paerser/`, copied from
-  `github.com/traefik/paerser`), so the settings are the ones Traefik hands the plugin in docker: a list for indexed
-  entries, a map for named ones, every value a text.
+- The keys are read by the settings library (`github.com/compusib/compugo-oss/libs/traefik/labels`), with Traefik's
+  own code for a container's labels, which that library holds as a copy of `github.com/traefik/paerser`. So the
+  settings are the ones Traefik hands the plugin in docker: a list for indexed entries, a map for named ones, every
+  value a text.
 - The lines are those of one middleware's plugin, whatever the two are named. A label of anything else, a router's
   or a service's, is passed over.
 - A value that is a switch or a number in the object is the text compose makes of it.
